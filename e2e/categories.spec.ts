@@ -64,7 +64,7 @@ test.describe('con todos los permisos', () => {
     await page.getByRole('textbox', { name: /^Nombre/ }).fill('Plomería');
     await page.getByRole('button', { name: 'Guardar' }).click();
 
-    await expect.poll(() => calls.at(0)?.body).toMatchObject({ name: 'Plomería' });
+    await expect.poll(() => calls.at(0)?.body).toMatchObject({ name: 'Plomería', isVisible: true });
   });
 
   test('borra con confirmación', async ({ page }) => {

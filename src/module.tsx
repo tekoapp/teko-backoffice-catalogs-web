@@ -1,6 +1,7 @@
 import { defineModule, type KonnectereModule, type NavItem } from '@konnectere/contracts';
 import { Navigate, type RouteObject } from 'react-router';
 import { setHttpClient } from './api/client';
+import { applyCategoryDefaults } from './categories/defaults';
 import { crudContext } from './categories/http';
 import { ListGate } from './categories/list-gate';
 import {
@@ -14,6 +15,8 @@ import { PAGE_PERMISSION } from './permissions';
 
 export const BASE_PATH = '/catalogs';
 const DEFAULT_LOCALE = 'es';
+
+applyCategoryDefaults();
 
 /** Rutas generadas; el listado suma el aviso de acceso denegado. */
 const categoryRoutes: RouteObject[] = generatedRoutes.map((route) =>

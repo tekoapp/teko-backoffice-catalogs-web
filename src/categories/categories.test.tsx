@@ -269,6 +269,25 @@ describe('pantallas de categorías', () => {
     });
   });
 
+  it('en el alta "Visible" arranca encendido y se envía como true', async () => {
+    await open(`${LIST}/new`);
+
+    expect(await screen.findByRole('switch', { name: /^Visible/ })).toBeChecked();
+    await userEvent.type(screen.getByRole('textbox', { name: /^Nombre/ }), 'Pintura');
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+
+    await waitFor(() => expect(calls).toHaveLength(1));
+    expect(calls[0]?.body).toMatchObject({ isVisible: true });
+  });
+
+  it('en la edición "Visible" respeta el valor guardado', async () => {
+    rows = [category(1, { isVisible: false })];
+
+    await open(`${LIST}/1/edit`);
+
+    expect(await screen.findByRole('switch', { name: /^Visible/ })).not.toBeChecked();
+  });
+
   it('edita enviando PATCH y omite los campos vacíos', async () => {
     await open(`${LIST}/1/edit`);
 

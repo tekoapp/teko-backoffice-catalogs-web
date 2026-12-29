@@ -46,6 +46,7 @@ Ajustes locales porque el generador no cubre el contrato:
 | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
 | `--module teko` (permisos `teko:categories.*`) hace esperar el BFF en `/api/teko/v1` | `src/categories/http.ts` entrega el cliente del shell (`/api/catalogs/v1`) |
 | `toggle-visibility` y `status` no son CRUD                                           | celdas y pie del detalle en `src/categories/cells.tsx`                     |
+| En el alta, "Visible" debe arrancar encendido                                        | `src/categories/defaults.ts`                                               |
 | Un 403 del core al listar se vería como error genérico                               | `src/categories/list-gate.tsx`                                             |
 
 Límites conocidos:
