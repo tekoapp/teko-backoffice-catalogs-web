@@ -204,6 +204,9 @@ importers:
       '@konnectere/contracts':
         specifier: npm:@konnectere/konnectere-contracts@^1.16.0
         version: '@konnectere/konnectere-contracts@1.16.0(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))'
+      '@konnectere/e2e-kit':
+        specifier: npm:@konnectere/konnectere-e2e-kit@^1.16.0
+        version: '@konnectere/konnectere-e2e-kit@1.16.0(@playwright/test@1.66.0)'
       '@konnectere/eslint-config':
         specifier: npm:@konnectere/konnectere-eslint-config@^1.16.0
         version: '@konnectere/konnectere-eslint-config@1.16.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)'
@@ -219,6 +222,9 @@ importers:
       '@module-federation/vite':
         specifier: 1.26.0
         version: 1.26.0(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      '@playwright/test':
+        specifier: 1.66.0
+        version: 1.66.0
       '@semantic-release/changelog':
         specifier: ^7.0.0
         version: 7.0.0(semantic-release@26.0.2(supports-color@7.2.0))
@@ -739,6 +745,15 @@ packages:
     peerDependencies:
       react-router: ^8.5.0
 
+  '@konnectere/konnectere-e2e-kit@1.16.0':
+    resolution: {integrity: sha512-gOHaD82pc0CeMtrRfXVMxQDsxYLRwvVVw648F5YxyXTAhdqf0oTx7aCnOpj3yT2NznH3J31OV/bj9Y9fIJiQlw==}
+    peerDependencies:
+      '@axe-core/playwright': ^4.10.0
+      '@playwright/test': ^1.66.0
+    peerDependenciesMeta:
+      '@axe-core/playwright':
+        optional: true
+
   '@konnectere/konnectere-eslint-config@1.16.0':
     resolution: {integrity: sha512-mQz8dBHgx/FkkVJxxON/UTvepOUBJxi2DOLc5IpklYOCjSzU2HaY/rn1T9k6e2230aIwfGIcjOGShz8XGVcS9w==}
     peerDependencies:
@@ -858,6 +873,11 @@ packages:
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
+
+  '@playwright/test@1.66.0':
+    resolution: {integrity: sha512-P+EWb/ZNUIcVi5ohPAEZaNk1udV7Q+aW+AuQ4P2QKKOrU90AGjBL4TV0zZKNTON7KkEX6i7OQJisgwIqfozbAw==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@pnpm/config.env-replace@1.1.0':
     resolution: {integrity: sha512-htyl8TWnKL7K/ESFa1oW2UB5lVDxuF5DpM7tBi6Hu2LNL3mWkIzNLG6N4zoCUP1lCKNxWy/3iu8mS8MvToGd6w==}
@@ -3510,6 +3530,16 @@ packages:
     resolution: {integrity: sha512-C+VUP+8jis7EsQZIhDYmS5qlNtjv2yP4SNtjXK9AP1ZcTRlnSfuumaTnRfYZnYgUUYVIKqL0fRvmUGDV2fmp6g==}
     engines: {node: '>=4'}
 
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.0:
+    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   postcss@8.5.35:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
@@ -4703,6 +4733,10 @@ snapshots:
       react-router: 8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       zod: 4.6.7
 
+  '@konnectere/konnectere-e2e-kit@1.16.0(@playwright/test@1.66.0)':
+    dependencies:
+      '@playwright/test': 1.66.0
+
   '@konnectere/konnectere-eslint-config@1.16.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -4868,6 +4902,10 @@ snapshots:
   '@open-draft/until@3.0.1': {}
 
   '@oxc-project/types@0.161.0': {}
+
+  '@playwright/test@1.66.0':
+    dependencies:
+      playwright: 1.66.0
 
   '@pnpm/config.env-replace@1.1.0': {}
 
@@ -7399,6 +7437,12 @@ snapshots:
     dependencies:
       find-up: 2.1.0
       load-json-file: 4.0.0
+
+  playwright-core@1.66.0: {}
+
+  playwright@1.66.0:
+    dependencies:
+      playwright-core: 1.66.0
 
   postcss@8.5.35:
     dependencies:

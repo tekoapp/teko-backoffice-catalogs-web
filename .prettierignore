@@ -4,3 +4,8 @@ CHANGELOG.md
 pnpm-lock.yaml
 
 dist-remote
+# Copia del contrato que publica el core-bff: se guarda tal cual.
+openapi
+dist-e2e
+test-results
+playwright-report
