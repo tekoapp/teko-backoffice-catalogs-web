@@ -2,14 +2,16 @@
 
 Micro frontend del grupo **Catálogos** del backoffice de TekoApp (basePath `/catalogs`, permiso de entrada `teko:categories.read`).
 Se publica como `@tekoapp/teko-backoffice-catalogs-web` en GitHub Packages (debe quedar privado, ver "Publicación") y lo compone `teko-backoffice-shell`.
-Hoy tiene una pantalla provisoria; las pantallas del grupo se suman en `src/`.
+Hoy tiene **Categorías**: listado, detalle, alta, edición y baja, con visibilidad y estado como acciones.
 
 ## Piezas
 
 - `src/module.tsx`: manifest (navegación, rutas, permisos).
 - `src/api/client.ts`: cliente HTTP con base `/api/catalogs/v1` (core-bff).
 - `src/i18n/messages.ts`: textos es/en (namespace `catalogs`).
-- `src/generated/`: salida de `pnpm knx:crud` (marcador vacío hasta usarlo).
+- `src/generated/`: salida de `knx:crud` (ver "Pantallas generadas").
+- `src/categories/`: lo propio de Categorías (acciones, celdas, aviso de 403).
+- `openapi/catalogs.openapi.json`: copia del contrato que publica el core-bff.
 
 ## Correr en local
 
@@ -23,6 +25,39 @@ pnpm dev   # remote de Module Federation en http://localhost:5176
 
 Para verlo dentro del shell antes de publicarlo: `pnpm build && pnpm pack` y, en el shell, apuntar temporalmente la
 dependencia `@tekoapp/catalogs-web` al `.tgz` (sin commitear).
+
+## Pantallas generadas
+
+Se generan con `knx:crud` de [konnectere-platform](https://github.com/konnectere/konnectere-platform/blob/master/docs/guide/crud.md),
+desde un checkout de ese repo, en el commit que fija el job `crud-check` de `ci.yml`. Cuando cambia el contrato, copiar el
+OpenAPI nuevo a `openapi/` y regenerar:
+
+```bash
+node <konnectere-platform>/scripts/crud.mjs --out .          # regenera con lo guardado en crud.config.json
+node <konnectere-platform>/scripts/crud.mjs --out . --check  # lo que corre CI
+```
+
+No editar `src/generated/`, salvo `categories/categories.overrides.tsx`. Si se vuelve a pasar `--base-path` desde Git Bash,
+anteponer `MSYS_NO_PATHCONV=1`.
+
+Ajustes locales porque el generador no cubre el contrato:
+
+| Caso                                                                                 | Ajuste                                                                     |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `--module teko` (permisos `teko:categories.*`) hace esperar el BFF en `/api/teko/v1` | `src/categories/http.ts` entrega el cliente del shell (`/api/catalogs/v1`) |
+| `toggle-visibility` y `status` no son CRUD                                           | celdas y pie del detalle en `src/categories/cells.tsx`                     |
+| Un 403 del core al listar se vería como error genérico                               | `src/categories/list-gate.tsx`                                             |
+
+Límites conocidos:
+
+- Sin búsqueda ni orden: el core no los soporta.
+- En la edición no se pueden vaciar descripción, ícono, color ni categoría padre: el contrato no admite `null`.
+- Los textos generados usan el namespace `teko-crud`.
+
+## Pruebas e2e
+
+`pnpm test:e2e` levanta el arnés de `e2e/harness` en el puerto 5306 (`E2E_PORT` lo cambia), que monta el módulo sin shell;
+la sesión y el BFF se simulan desde Playwright. La primera vez: `pnpm exec playwright install chromium`.
 
 ## Publicación
 
@@ -57,6 +92,8 @@ A partir de ahí semantic-release continúa desde `v0.1.0`.
 | `ACTIONS_ON_PRIVATE`                                                     | (con `true` permite correr si el repo es privado) | en privado no corre nada        |
 | `SECURITY_SCAN_ENABLED`                                                  | gitleaks, Trivy, jscpd, CodeQL, dependency-review | encendido                       |
 | `RELEASE_ENABLED`                                                        | release y publicación del paquete                 | encendido                       |
+| `E2E_ENABLED`                                                            | pruebas e2e (PR, `qa` y `master`)                 | encendido                       |
+| `CRUD_CHECK_ENABLED`                                                     | comprobación de lo generado por `knx:crud`        | encendido                       |
 | `MFE_NOTIFY_ENABLED`                                                     | **al revés**: solo con `true` avisa al shell      | apagado                         |
 | `MFE_SHELL_REPO`                                                         | (no apaga) repo del shell a avisar                | `tekoapp/teko-backoffice-shell` |
 | `SECURITY_CODEQL`, `SECURITY_DEPENDENCY_REVIEW`, `SECURITY_SARIF_UPLOAD` | con `true` los activa en privado                  | solo en público                 |
