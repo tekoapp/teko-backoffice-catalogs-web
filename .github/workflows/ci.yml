@@ -109,3 +109,55 @@ jobs:
           path: '**/coverage'
           if-no-files-found: ignore
           retention-days: 7
+  # Lo generado por knx:crud coincide con openapi/catalogs.openapi.json. El generador vive en konnectere-platform
+  # (público) y se fija por commit: al subirlo, regenerar y actualizar `ref`.
+  crud-check:
+    if: vars.ACTIONS_ENABLED != 'false' && (github.event.repository.private != true || vars.ACTIONS_ON_PRIVATE == 'true') && vars.CRUD_CHECK_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: konnectere/konnectere-platform
+          ref: 8ec028c4f92d3c9d3c51ef92b0a8f3be5c94b103
+          path: .platform
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Instalar el generador
+        working-directory: .platform
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Comprobar lo generado
+        run: node .platform/scripts/crud.mjs --check --out .
+  e2e:
+    if: vars.ACTIONS_ENABLED != 'false' && (github.event.repository.private != true || vars.ACTIONS_ON_PRIVATE == 'true') && vars.E2E_ENABLED != 'false' && (github.event_name == 'pull_request' || github.ref_name == 'qa' || github.ref_name == 'master')
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+      - name: Instalar Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Pruebas e2e
+        run: pnpm test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
+          retention-days: 7
