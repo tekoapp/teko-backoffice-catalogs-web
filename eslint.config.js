@@ -1,7 +1,17 @@
 import { react } from '@konnectere/eslint-config';
 
 export default [
-  { ignores: ['dist', 'dist-remote', 'coverage', 'node_modules'] },
+  {
+    ignores: [
+      'dist',
+      'dist-remote',
+      'dist-e2e',
+      'coverage',
+      'node_modules',
+      'test-results',
+      'playwright-report',
+    ],
+  },
   ...react,
   {
     files: ['*.config.{js,ts}', 'scripts/**/*.mjs'],

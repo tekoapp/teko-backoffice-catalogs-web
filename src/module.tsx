@@ -1,5 +1,9 @@
 import { defineModule, type KonnectereModule, type NavItem } from '@konnectere/contracts';
+import { Navigate, type RouteObject } from 'react-router';
 import { setHttpClient } from './api/client';
+import { applyCategoryDefaults } from './categories/defaults';
+import { crudContext } from './categories/http';
+import { ListGate } from './categories/list-gate';
 import {
   GENERATED_PERMISSIONS,
   generatedNavigation,
@@ -7,11 +11,17 @@ import {
   initGenerated,
 } from './generated';
 import { catalogsMessages } from './i18n/messages';
-import { PlaceholderPage } from './pages/PlaceholderPage';
 import { PAGE_PERMISSION } from './permissions';
 
 export const BASE_PATH = '/catalogs';
 const DEFAULT_LOCALE = 'es';
+
+applyCategoryDefaults();
+
+/** Rutas generadas; el listado suma el aviso de acceso denegado. */
+const categoryRoutes: RouteObject[] = generatedRoutes.map((route) =>
+  route.path === 'categories' ? { ...route, element: <ListGate>{route.element}</ListGate> } : route,
+);
 
 /** Navegación del módulo: la entrada del grupo, con las pantallas generadas por `knx:crud` como hijas. */
 function buildNavigation(locale: string): NavItem[] {
@@ -35,12 +45,14 @@ export const catalogsModule: KonnectereModule = defineModule({
   displayName: 'Catálogos',
   version: __MODULE_VERSION__,
   basePath: BASE_PATH,
-  permissions: [PAGE_PERMISSION, ...GENERATED_PERMISSIONS],
+  permissions: [...new Set([PAGE_PERMISSION, ...GENERATED_PERMISSIONS])],
   navigation: buildNavigation(DEFAULT_LOCALE),
-  routes: { private: [{ index: true, element: <PlaceholderPage /> }, ...generatedRoutes] },
+  routes: {
+    private: [{ index: true, element: <Navigate to="categories" replace /> }, ...categoryRoutes],
+  },
   init(ctx) {
     setHttpClient(ctx.http);
-    initGenerated(ctx);
+    initGenerated(crudContext(ctx));
     // El manifest se crea al importar (sin locale): al iniciar se re-etiqueta la navegación.
     catalogsModule.navigation.splice(
       0,

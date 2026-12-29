@@ -1,0 +1,8 @@
+{
+  "$generated": "knx:generated — opciones de pnpm knx:crud (las usa --check)",
+  "openapi": "openapi/catalogs.openapi.json",
+  "module": "teko",
+  "resources": "categories",
+  "lang": "es,en",
+  "basePath": "/catalogs"
+}
