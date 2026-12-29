@@ -1,5 +1,5 @@
 {
-  "name": "@tekoapp/teko-backoffice-catalogos-web",
+  "name": "@tekoapp/teko-backoffice-catalogs-web",
   "version": "0.1.0",
   "description": "TekoApp Backoffice: micro frontend de Catálogos",
   "license": "SEE LICENSE IN LICENSE",
@@ -102,6 +102,6 @@
   "prettier": "@konnectere/prettier-config",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tekoapp/teko-backoffice-catalogos-web.git"
+    "url": "git+https://github.com/tekoapp/teko-backoffice-catalogs-web.git"
   }
 }

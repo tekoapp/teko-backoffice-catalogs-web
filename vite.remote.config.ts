@@ -15,7 +15,7 @@ export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'teko_backoffice_catalogos',
+      name: 'teko_backoffice_catalogs',
       filename: 'remoteEntry.js',
       exposes: { './module': './src/module.tsx' },
       shared: {

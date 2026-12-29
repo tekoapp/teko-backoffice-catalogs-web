@@ -1,10 +1,10 @@
 import { RequirePermission } from '@konnectere/auth-web';
 import { PageHeader, useT } from '@konnectere/ui';
-import { catalogosMessages } from '../i18n/messages';
+import { catalogsMessages } from '../i18n/messages';
 import { PAGE_PERMISSION } from '../permissions';
 
 function Content() {
-  const t = useT(catalogosMessages.ns);
+  const t = useT(catalogsMessages.ns);
   return <PageHeader title={t('page.title')} description={t('page.description')} />;
 }
 

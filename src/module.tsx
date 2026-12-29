@@ -6,19 +6,19 @@ import {
   generatedRoutes,
   initGenerated,
 } from './generated';
-import { catalogosMessages } from './i18n/messages';
+import { catalogsMessages } from './i18n/messages';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { PAGE_PERMISSION } from './permissions';
 
-export const BASE_PATH = '/catalogos';
+export const BASE_PATH = '/catalogs';
 const DEFAULT_LOCALE = 'es';
 
 /** Navegación del módulo: la entrada del grupo, con las pantallas generadas por `knx:crud` como hijas. */
 function buildNavigation(locale: string): NavItem[] {
-  const { es, ...others } = catalogosMessages.messages;
+  const { es, ...others } = catalogsMessages.messages;
   return [
     {
-      id: 'catalogos',
+      id: 'catalogs',
       label: (others[locale] ?? es)?.['nav.group'] ?? 'Catálogos',
       path: BASE_PATH,
       icon: 'briefcase',
@@ -29,9 +29,9 @@ function buildNavigation(locale: string): NavItem[] {
   ];
 }
 
-/** Manifest del MFE `catalogos` (basePath `/catalogos`, BFF `/api/catalogos/v1`). */
-export const catalogosModule: KonnectereModule = defineModule({
-  id: 'catalogos',
+/** Manifest del MFE `catalogs` (basePath `/catalogs`, BFF `/api/catalogs/v1`). */
+export const catalogsModule: KonnectereModule = defineModule({
+  id: 'catalogs',
   displayName: 'Catálogos',
   version: __MODULE_VERSION__,
   basePath: BASE_PATH,
@@ -42,12 +42,12 @@ export const catalogosModule: KonnectereModule = defineModule({
     setHttpClient(ctx.http);
     initGenerated(ctx);
     // El manifest se crea al importar (sin locale): al iniciar se re-etiqueta la navegación.
-    catalogosModule.navigation.splice(
+    catalogsModule.navigation.splice(
       0,
-      catalogosModule.navigation.length,
+      catalogsModule.navigation.length,
       ...buildNavigation(ctx.i18n?.locale ?? DEFAULT_LOCALE),
     );
   },
 });
 
-export default catalogosModule;
+export default catalogsModule;

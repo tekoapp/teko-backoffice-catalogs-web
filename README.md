@@ -1,14 +1,14 @@
-# teko-backoffice-catalogos-web
+# teko-backoffice-catalogs-web
 
-Micro frontend del grupo **Catálogos** del backoffice de TekoApp (basePath `/catalogos`, permiso de entrada `teko:categories.read`).
-Se publica como `@tekoapp/teko-backoffice-catalogos-web` en GitHub Packages (debe quedar privado, ver "Publicación") y lo compone `teko-backoffice-shell`.
+Micro frontend del grupo **Catálogos** del backoffice de TekoApp (basePath `/catalogs`, permiso de entrada `teko:categories.read`).
+Se publica como `@tekoapp/teko-backoffice-catalogs-web` en GitHub Packages (debe quedar privado, ver "Publicación") y lo compone `teko-backoffice-shell`.
 Hoy tiene una pantalla provisoria; las pantallas del grupo se suman en `src/`.
 
 ## Piezas
 
 - `src/module.tsx`: manifest (navegación, rutas, permisos).
-- `src/api/client.ts`: cliente HTTP con base `/api/catalogos/v1` (core-bff).
-- `src/i18n/messages.ts`: textos es/en (namespace `catalogos`).
+- `src/api/client.ts`: cliente HTTP con base `/api/catalogs/v1` (core-bff).
+- `src/i18n/messages.ts`: textos es/en (namespace `catalogs`).
 - `src/generated/`: salida de `pnpm knx:crud` (marcador vacío hasta usarlo).
 
 ## Correr en local
@@ -22,7 +22,7 @@ pnpm dev   # remote de Module Federation en http://localhost:5176
 ```
 
 Para verlo dentro del shell antes de publicarlo: `pnpm build && pnpm pack` y, en el shell, apuntar temporalmente la
-dependencia `@tekoapp/catalogos-web` al `.tgz` (sin commitear).
+dependencia `@tekoapp/catalogs-web` al `.tgz` (sin commitear).
 
 ## Publicación
 
@@ -44,7 +44,7 @@ git tag v0.1.0 && git push origin v0.1.0
 ```
 
 4. Verificar que el paquete sea privado (`publishConfig.access` no lo decide en GitHub Packages):
-   `gh api /orgs/tekoapp/packages/npm/teko-backoffice-catalogos-web --jq .visibility`.
+   `gh api /orgs/tekoapp/packages/npm/teko-backoffice-catalogs-web --jq .visibility`.
 5. En "Manage Actions access" del paquete, dar lectura al repo `teko-backoffice-shell`.
 
 A partir de ahí semantic-release continúa desde `v0.1.0`.
