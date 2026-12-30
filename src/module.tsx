@@ -31,7 +31,7 @@ function buildNavigation(locale: string): NavItem[] {
       id: 'catalogs',
       label: (others[locale] ?? es)?.['nav.group'] ?? 'Catálogos',
       path: BASE_PATH,
-      icon: 'briefcase',
+      icon: 'layers',
       order: 300,
       permission: PAGE_PERMISSION,
       children: generatedNavigation(locale),
