@@ -1,3 +1,9 @@
+## [0.2.0-beta.4](https://github.com/tekoapp/teko-backoffice-catalogs-web/compare/v0.2.0-beta.3...v0.2.0-beta.4) (2026-12-31)
+
+### Features
+
+* crear categoría y sinónimos en el buscador global ([#8](https://github.com/tekoapp/teko-backoffice-catalogs-web/issues/8)) ([12cfe58](https://github.com/tekoapp/teko-backoffice-catalogs-web/commit/12cfe58ebb0e9add3e094d9334e619566e9ab81b))
+
 ## [0.2.0-beta.3](https://github.com/tekoapp/teko-backoffice-catalogs-web/compare/v0.2.0-beta.2...v0.2.0-beta.3) (2026-12-31)
 
 ### Bug Fixes
