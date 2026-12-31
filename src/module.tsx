@@ -11,6 +11,7 @@ import {
   initGenerated,
 } from './generated';
 import { catalogsMessages } from './i18n/messages';
+import type { PaletteContribution } from './palette';
 import { PAGE_PERMISSION } from './permissions';
 
 export const BASE_PATH = '/catalogs';
@@ -40,7 +41,25 @@ function buildNavigation(locale: string): NavItem[] {
 }
 
 /** Manifest del MFE `catalogs` (basePath `/catalogs`, BFF `/api/catalogs/v1`). */
-export const catalogsModule: KonnectereModule = defineModule({
+const palette: PaletteContribution = {
+  keywords: {
+    catalogs: ['catálogo', 'maestros', 'configuración', 'catalog'],
+    'teko-categories': ['categorías de servicio', 'rubros', 'oficios', 'service categories'],
+  },
+  actions: [
+    {
+      id: 'catalogs-category-new',
+      label: 'Crear categoría',
+      labelKey: 'palette.newCategory',
+      path: `${BASE_PATH}/categories/new`,
+      permission: 'teko:categories.create',
+      icon: 'layers',
+      keywords: ['nueva categoría', 'agregar', 'alta', 'servicio', 'new category', 'add'],
+    },
+  ],
+};
+
+const manifest: KonnectereModule = defineModule({
   id: 'catalogs',
   displayName: 'Catálogos',
   version: __MODULE_VERSION__,
@@ -54,12 +73,20 @@ export const catalogsModule: KonnectereModule = defineModule({
     setHttpClient(ctx.http);
     initGenerated(crudContext(ctx));
     // El manifest se crea al importar (sin locale): al iniciar se re-etiqueta la navegación.
-    catalogsModule.navigation.splice(
+    manifest.navigation.splice(
       0,
-      catalogsModule.navigation.length,
+      manifest.navigation.length,
       ...buildNavigation(ctx.i18n?.locale ?? DEFAULT_LOCALE),
     );
   },
 });
+
+/** El manifest con su aporte al buscador global. */
+export const catalogsModule: KonnectereModule & { palette: PaletteContribution } = Object.assign(
+  manifest,
+  {
+    palette,
+  },
+);
 
 export default catalogsModule;
