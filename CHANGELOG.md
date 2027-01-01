@@ -1,3 +1,9 @@
+## [0.2.0-beta.5](https://github.com/tekoapp/teko-backoffice-catalogs-web/compare/v0.2.0-beta.4...v0.2.0-beta.5) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** actualizar minimatch a una versión sin la alerta de Dependabot ([#9](https://github.com/tekoapp/teko-backoffice-catalogs-web/issues/9)) ([e9cbf4c](https://github.com/tekoapp/teko-backoffice-catalogs-web/commit/e9cbf4c726e3ea18a473650c68bd985eaac20141))
+
 ## [0.2.0-beta.4](https://github.com/tekoapp/teko-backoffice-catalogs-web/compare/v0.2.0-beta.3...v0.2.0-beta.4) (2026-12-31)
 
 ### Features
